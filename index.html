@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+</head>
+<body class="app-body">
+
+    <h1 class="main-title neon-text">CLASSIC ARCADE</h1>
+
+    <div id="game-selection" class="game-selection">
+        <button class="btn-arcade" data-game="pong">Pong</button>
+        <button class="btn-arcade" data-game="snake">Snake</button>
+        <button class="btn-arcade" data-game="breakout">Breakout</button>
+        <button class="btn-arcade" data-game="pacman">Pac-Man</button>
+    </div>
+
+    <div id="game-container" class="game-container hidden">
+        <div class="game-header">
+            <h2 id="game-title" class="game-title neon-text"></h2>
+            <div class="score-display">POINTS: <span id="score" class="neon-text">0</span></div>
+        </div>
+        
+        <canvas id="gameCanvas" class="game-canvas"></canvas>
+        
+        <div id="welcome-message" class="welcome-message">
+            <p>Select a game and press Start!</p>
+        </div>
+
+        <div id="game-controls" class="game-controls">
+            <button id="start-btn" class="btn-arcade" title="Start the game">Start</button>
+            <button id="reset-btn" class="btn-arcade" title="Restart the current game">Reset</button>
+            <button id="rules-btn" class="btn-arcade" title="Show the rules for this game">Rules</button>
+            <button id="home-btn" class="btn-arcade" title="Back to game selection">🏠</button>
+        </div>
+    </div>
+
+    <!-- Modal for Rules -->
+    <div id="rules-modal" class="rules-modal hidden">
+        <div class="modal">
+            <h3 id="rules-title" class="rules-title neon-text"></h3>
+            <p id="rules-text" class="rules-text"></p>
+            <button id="close-rules-btn" class="btn-arcade">Close</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <img src="assets/logo_banner.svg" alt="IsaBosDev Logo" class="footer-logo">
+        <span class="footer-text">· 2025</span>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

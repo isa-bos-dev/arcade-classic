@@ -1,0 +1,504 @@
+
+/*
+================================================================================
+CLASSIC ARCADE - MAIN STYLESHEET
+================================================================================
+Organized CSS for Classic Arcade Collection
+Author: IsaBosDev
+Date: 2025
+================================================================================
+*/
+
+/*
+================================================================================
+CSS CUSTOM PROPERTIES (VARIABLES)
+================================================================================
+*/
+:root {
+    /* Color Palette */
+    --arcade-bg: #1a1a1a;
+    --arcade-text: #ffffff;
+    --arcade-neon: #00aaff;
+    --arcade-btn-bg: #2a2a2a;
+    --arcade-btn-border: #00aaff;
+    --arcade-canvas-bg: #000;
+    --arcade-canvas-border: #00aaff;
+    --arcade-modal-bg: rgba(0, 0, 0, 0.9);
+    --arcade-modal-overlay: rgba(0, 0, 0, 0.8);
+    
+    /* Typography */
+    --arcade-font: 'Press Start 2P', cursive;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;    /* 4px */
+    --spacing-sm: 0.5rem;     /* 8px */
+    --spacing-md: 1rem;       /* 16px */
+    --spacing-lg: 1.5rem;     /* 24px */
+    --spacing-xl: 2rem;       /* 32px */
+    --spacing-2xl: 3rem;      /* 48px */
+    --spacing-3xl: 4rem;      /* 64px */
+    
+    /* Font Sizes */
+    --font-xs: 0.625rem;      /* 10px */
+    --font-sm: 0.75rem;       /* 12px */
+    --font-md: 1rem;          /* 16px */
+    --font-lg: 1.125rem;      /* 18px */
+    --font-xl: 1.5rem;        /* 24px */
+    --font-2xl: 2rem;         /* 32px */
+    --font-3xl: 3rem;         /* 48px */
+    --font-4xl: 4rem;         /* 64px */
+    --font-6xl: 6rem;         /* 96px */
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;     /* 4px */
+    --radius-md: 0.5rem;      /* 8px */
+    --radius-lg: 0.75rem;     /* 12px */
+    
+    /* Shadows */
+    --shadow-neon: 0 0 15px var(--arcade-neon);
+    --shadow-neon-lg: 0 0 25px var(--arcade-neon);
+    --shadow-footer: 0 -5px 15px rgba(0, 170, 255, 0.3);
+    
+    /* Transitions */
+    --transition-fast: all 0.3s ease;
+    
+    /* Z-index */
+    --z-modal: 1000;
+    --z-footer: 1000;
+}
+
+/*
+================================================================================
+RESET & BASE STYLES
+================================================================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--arcade-font);
+    background-color: var(--arcade-bg);
+    color: var(--arcade-text);
+    overflow-x: hidden; /* Only hide horizontal overflow */
+    padding-bottom: 60px; /* Space for footer */
+}
+
+/*
+================================================================================
+LAYOUT COMPONENTS
+================================================================================
+*/
+
+/* Main App Body Layout */
+.app-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--spacing-md);
+}
+
+/* Game Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding: 0 var(--spacing-sm);
+}
+
+/* Game Controls */
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+/*
+================================================================================
+TYPOGRAPHY
+================================================================================
+*/
+
+/* Main Title */
+.main-title {
+    font-size: var(--font-4xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Game Title */
+.game-title {
+    font-size: var(--font-2xl);
+}
+
+/* Score Display */
+.score-display {
+    font-size: var(--font-2xl);
+}
+
+/* Rules Modal Text */
+.rules-title {
+    font-size: var(--font-3xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.rules-text {
+    font-size: var(--font-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Neon Text Effect */
+.neon-text {
+    text-shadow:
+        0 0 5px var(--arcade-neon),
+        0 0 10px var(--arcade-neon),
+        0 0 20px var(--arcade-neon),
+        0 0 40px var(--arcade-neon),
+        0 0 80px var(--arcade-neon);
+}
+
+/*
+================================================================================
+INTERACTIVE ELEMENTS
+================================================================================
+*/
+
+/* Arcade Buttons */
+.btn-arcade {
+    background-color: var(--arcade-btn-bg);
+    border: 2px solid var(--arcade-btn-border);
+    color: var(--arcade-text);
+    font-family: var(--arcade-font);
+    font-size: var(--font-lg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    box-shadow: 0 0 5px var(--arcade-neon);
+}
+
+.btn-arcade:hover,
+.btn-arcade.active {
+    background-color: var(--arcade-neon);
+    color: var(--arcade-bg);
+    box-shadow: var(--shadow-neon), var(--shadow-neon-lg);
+}
+
+/*
+================================================================================
+GAME CANVAS
+================================================================================
+*/
+.game-canvas {
+    background-color: var(--arcade-canvas-bg);
+    border: 3px solid var(--arcade-canvas-border);
+    box-shadow: var(--shadow-neon);
+    margin: 0 auto;
+    display: block;
+}
+
+/*
+================================================================================
+MODAL COMPONENTS
+================================================================================
+*/
+
+/* Rules Modal */
+.rules-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    z-index: var(--z-modal);
+    background-color: var(--arcade-modal-overlay);
+}
+
+.rules-modal.hidden {
+    display: none;
+}
+
+.modal {
+    background-color: var(--arcade-modal-bg);
+    border: 2px solid var(--arcade-neon);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    width: 100%;
+    max-width: 32rem; /* 512px */
+    text-align: center;
+    box-shadow: var(--shadow-neon);
+}
+
+/*
+================================================================================
+FOOTER COMPONENT
+================================================================================
+*/
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--arcade-bg) 0%, #2a2a2a 100%);
+    border-top: 2px solid var(--arcade-neon);
+    padding: var(--spacing-sm) var(--spacing-md);
+    z-index: var(--z-footer);
+    box-shadow: var(--shadow-footer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.footer-logo {
+    height: 30px;
+    filter: drop-shadow(0 0 5px var(--arcade-neon));
+    transition: var(--transition-fast);
+}
+
+.footer-logo:hover {
+    filter: drop-shadow(0 0 10px var(--arcade-neon));
+    transform: scale(1.05);
+}
+
+.footer-text {
+    margin-top: .25rem;
+    font-size: var(--font-xs);
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/*
+================================================================================
+UTILITY CLASSES
+================================================================================
+*/
+.hidden {
+    display: none;
+}
+
+.game-selection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.game-selection.hidden {
+    display: none;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 64rem; /* 1024px */
+    text-align: center;
+    display: block;
+}
+
+.game-container.hidden {
+    display: none;
+}
+
+.welcome-message {
+    margin-top: var(--spacing-md);
+    font-size: var(--font-xl);
+    display: block;
+}
+
+.welcome-message.hidden {
+    display: none;
+}
+
+/*
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+*/
+
+/* Tablet and larger screens */
+@media (min-width: 768px) {
+    .main-title {
+        font-size: var(--font-6xl);
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 767px) {
+    .app-body {
+        padding: var(--spacing-sm);
+        min-height: auto; /* Allow natural height */
+        justify-content: flex-start; /* Start from top */
+        padding-top: var(--spacing-xl);
+        padding-bottom: 80px; /* Extra space for footer */
+    }
+    
+    .main-title {
+        font-size: var(--font-2xl);
+        margin-bottom: var(--spacing-2xl);
+        text-align: center;
+        margin-top: var(--spacing-lg);
+    }
+    
+    .game-selection {
+        width: 100%;
+        max-width: 250px;
+        margin: 0 auto var(--spacing-2xl);
+        flex-direction: column; /* Buttons in column */
+        align-items: center;
+    }
+    
+    .game-container {
+        width: 100%;
+        padding: 0 var(--spacing-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* Start from top instead of center */
+        min-height: auto; /* Allow natural height */
+        padding-bottom: var(--spacing-2xl); /* Extra space at bottom */
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        text-align: center;
+        margin-bottom: var(--spacing-lg);
+        width: 100%;
+    }
+    
+    .game-canvas {
+        margin: var(--spacing-lg) auto; /* Center canvas horizontally */
+        display: block;
+        max-width: calc(100vw - 32px); /* Responsive width */
+        height: auto;
+    }
+    
+    .game-title,
+    .score-display {
+        font-size: var(--font-lg);
+    }
+    
+    .game-controls {
+        width: 100%;
+        max-width: 320px;
+        margin: var(--spacing-lg) auto 0;
+        flex-direction: column; /* Controls in column on mobile */
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+    
+    .btn-arcade {
+        font-size: var(--font-md);
+        padding: var(--spacing-sm) var(--spacing-lg);
+        min-width: 120px; /* Consistent button width */
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .welcome-message {
+        font-size: var(--font-lg);
+        margin: var(--spacing-lg) 0;
+        text-align: center;
+    }
+    
+    .rules-title {
+        font-size: var(--font-2xl);
+    }
+    
+    .rules-text {
+        font-size: var(--font-md);
+        text-align: left;
+        line-height: 1.5;
+    }
+    
+    .modal {
+        margin: var(--spacing-md);
+        max-width: calc(100vw - 32px);
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .app-body {
+        padding: var(--spacing-xs);
+        padding-top: var(--spacing-lg);
+        min-height: auto; /* Allow natural height */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; /* Start from top */
+        align-items: center;
+        padding-bottom: 80px; /* Extra space for footer */
+    }
+    
+    .main-title {
+        font-size: var(--font-xl);
+        margin-bottom: var(--spacing-lg);
+        text-align: center;
+    }
+    
+    .game-selection {
+        flex-direction: column;
+        max-width: 240px;
+        gap: var(--spacing-md);
+        justify-content: center;
+        align-items: center;
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        max-width: 240px;
+        gap: var(--spacing-md);
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .btn-arcade {
+        font-size: var(--font-sm);
+        padding: var(--spacing-xs) var(--spacing-lg);
+        min-width: 120px;
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .game-title,
+    .score-display {
+        font-size: var(--font-md);
+    }
+    
+    .welcome-message {
+        font-size: var(--font-md);
+        margin: var(--spacing-lg) 0;
+        text-align: center;
+    }
+    
+    #gameCanvas {
+        margin: var(--spacing-md) auto;
+        display: block;
+    }
+    
+    .footer {
+        padding: var(--spacing-xs);
+        gap: var(--spacing-sm);
+        margin-top: auto;
+    }
+    
+    .footer-logo {
+        height: 24px;
+    }
+    
+    .footer-text {
+        font-size: 8px;
+    }
+}
